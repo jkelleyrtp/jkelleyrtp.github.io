@@ -1,0 +1,7 @@
+services:
+  - name: web
+    # dx serve builds the wasm app, rebuilds on change, and hot-reloads RSX.
+    command: |
+      export PATH="$HOME/.cargo/bin:$PATH"
+      exec dx serve --platform web --addr 0.0.0.0 --port "$PORT" --open false --interactive false
+    port: 3000

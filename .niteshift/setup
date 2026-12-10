@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Installs the toolchain for this Dioxus (Rust -> wasm) site and pre-builds it so
+# `dx serve` starts quickly. Safe to rerun: every step skips work that's already done.
+set -euo pipefail
+
+# Keep in step with the `dioxus` version in Cargo.toml (0.7.x).
+DX_VERSION="0.7.10"
+
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# Rust toolchain + wasm target
+if ! command -v rustup >/dev/null 2>&1; then
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+    | sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path
+fi
+rustup target add wasm32-unknown-unknown
+
+# Make cargo/dx available in interactive shells too.
+if ! grep -q '.cargo/bin' "$HOME/.bashrc" 2>/dev/null; then
+  echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> "$HOME/.bashrc"
+fi
+
+# Dioxus CLI (prebuilt release binary; much faster than `cargo install`)
+if ! dx --version 2>/dev/null | grep -q "$DX_VERSION"; then
+  tmp="$(mktemp -d)"
+  curl -fsSL "https://github.com/DioxusLabs/dioxus/releases/download/v${DX_VERSION}/dx-x86_64-unknown-linux-gnu.tar.gz" \
+    | tar -xz -C "$tmp"
+  install -m 0755 "$(find "$tmp" -type f -name dx | head -1)" "$HOME/.cargo/bin/dx"
+  rm -rf "$tmp"
+fi
+dx --version
+
+# Warm the cargo cache so the first `dx serve` doesn't compile from scratch.
+cd "$NITESHIFT_CHECKOUT_ROOT/jkelleyrtp.github.io"
+cargo fetch
+cargo build --target wasm32-unknown-unknown

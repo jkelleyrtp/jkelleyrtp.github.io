@@ -17,7 +17,7 @@ pub fn Home() -> Element {
                             target: "_blank",
                             "Dioxus Labs (YC S23)"
                         }
-                        " — acquired by "
+                        ", acquired by "
                         a {
                             href: "https://cognition.ai",
                             class: "font-bold text-blue-600 hover:underline",
@@ -29,7 +29,7 @@ pub fn Home() -> Element {
                 div { class: "zed-divider py-8",
                     ul { class: "list-disc text-left pl-6 md:pl-12 space-y-2 text-gray-600 mx-auto max-w-screen-md",
                         li {
-                            "Currently at "
+                            "MTS at "
                             a {
                                 href: "https://cognition.ai",
                                 class: "font-bold text-blue-600 hover:underline",
@@ -46,7 +46,7 @@ pub fn Home() -> Element {
                                 target: "_blank",
                                 "Dioxus"
                             }
-                            " — making cross-platform development easier in Rust"
+                            ", making cross-platform development easier in Rust"
                         }
                         li {
                             "Previously, Systems Engineer at "

@@ -21,9 +21,9 @@ pub fn Home() -> Element {
                 }
                 ul { class: "list-disc text-left pl-4 lg:pl-20 mb-4 text-gray-500 mx-auto max-w-screen-md",
                     li {
-                        "Currently making crossplatform development easier with "
+                        "Currently making cross-platform development easier with "
                         a {
-                            href: "http://github.com/dioxuslabs",
+                            href: "https://github.com/dioxuslabs",
                             class: "font-bold text-blue-600",
                             target: "_blank",
                             "Dioxus"

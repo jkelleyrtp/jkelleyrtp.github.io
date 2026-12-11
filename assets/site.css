@@ -91,25 +91,3 @@ body {
   background: rgba(255, 255, 255, 0.85);
   box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.18);
 }
-
-.zed-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.7rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #1d4ed8;
-  background: rgba(37, 99, 235, 0.08);
-  border: 1px solid rgba(37, 99, 235, 0.22);
-  border-radius: 9999px;
-}
-
-.zed-badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: #2563eb;
-}

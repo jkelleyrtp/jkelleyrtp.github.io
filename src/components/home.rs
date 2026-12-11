@@ -6,12 +6,6 @@ pub fn Home() -> Element {
         section { class: "py-12 md:py-16",
             div { class: "px-6 md:px-10 mx-auto",
                 div { class: "max-w-2xl mx-auto text-center pb-8",
-                    div { class: "mb-4",
-                        span { class: "zed-badge",
-                            span { class: "zed-badge-dot" }
-                            "Acquired Founder · Dioxus -> Cognition"
-                        }
-                    }
                     h2 { class: "mt-2 mb-4 text-3xl leading-tight md:text-4xl md:leading-tight lg:text-5xl lg:leading-tight font-bold font-heading text-gray-900",
                         "Jonathan Kelley"
                     }
@@ -35,20 +29,24 @@ pub fn Home() -> Element {
                 div { class: "zed-divider py-8",
                     ul { class: "list-disc text-left pl-6 md:pl-12 space-y-2 text-gray-600 mx-auto max-w-screen-md",
                         li {
-                            "Founded "
-                            a {
-                                href: "https://github.com/dioxuslabs",
-                                class: "font-bold text-blue-600 hover:underline",
-                                target: "_blank",
-                                "Dioxus"
-                            }
-                            " to make cross-platform development easier in Rust; sold Dioxus Labs to "
+                            "Currently at "
                             a {
                                 href: "https://cognition.ai",
                                 class: "font-bold text-blue-600 hover:underline",
                                 target: "_blank",
                                 "Cognition"
                             }
+                            " (acquired Dioxus Labs)"
+                        }
+                        li {
+                            "Previously, Founder/CEO of "
+                            a {
+                                href: "https://github.com/dioxuslabs",
+                                class: "font-bold text-blue-600 hover:underline",
+                                target: "_blank",
+                                "Dioxus"
+                            }
+                            " — making cross-platform development easier in Rust"
                         }
                         li {
                             "Previously, Systems Engineer at "

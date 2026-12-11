@@ -1,0 +1,93 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: #fafbfd;
+  color: #0f172a;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zed-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: #fafbfd;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.11), transparent 70%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(15, 23, 42, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    32px 32px,
+    32px 32px,
+    160px 160px,
+    160px 160px;
+  background-position:
+    top center,
+    top center,
+    top center,
+    top center,
+    top center;
+}
+
+.zed-shell {
+  position: relative;
+  max-width: 56rem;
+  margin: 0 auto;
+  min-height: 100vh;
+  border-left: 1px solid rgba(15, 23, 42, 0.1);
+  border-right: 1px solid rgba(15, 23, 42, 0.1);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(250, 251, 253, 0.45) 100%
+  );
+}
+
+.zed-nav-bar {
+  position: relative;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(250, 251, 253, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.zed-crosshair {
+  position: relative;
+}
+
+.zed-crosshair::before,
+.zed-crosshair::after {
+  content: "+";
+  position: absolute;
+  bottom: -11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1;
+  color: rgba(37, 99, 235, 0.55);
+  pointer-events: none;
+  user-select: none;
+}
+
+.zed-crosshair::before {
+  left: -5px;
+}
+
+.zed-crosshair::after {
+  right: -5px;
+}
+
+.zed-divider {
+  position: relative;
+  border-top: 1px dashed rgba(15, 23, 42, 0.12);
+}
+
+.zed-photo-frame {
+  position: relative;
+  padding: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.18);
+}

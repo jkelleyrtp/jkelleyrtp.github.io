@@ -41,7 +41,7 @@ fn LinkList() -> Element {
 pub fn Navigation() -> Element {
     let show = use_signal(|| false);
     rsx!(
-        nav { class: "py-8 bg-transparent",
+        nav { class: "py-6 zed-nav-bar zed-crosshair",
             // FullNav { show }
             MobileNav { show }
         }
@@ -51,9 +51,9 @@ pub fn Navigation() -> Element {
 #[component]
 fn MobileNav(show: Signal<bool>) -> Element {
     rsx! {
-        div { class: "container px-4 mx-auto",
+        div { class: "px-6 md:px-10 mx-auto",
             div { class: "flex justify-between items-center",
-                Link { to: Route::Home, class: "text-gray-600 text-2xl leading-none", "Jonathan Kelley" }
+                Link { to: Route::Home, class: "text-gray-900 font-semibold text-xl tracking-tight leading-none", "Jonathan Kelley" }
                 div { class: "hidden",
                     button {
                         class: "block navbar-burger text-indigo-500 hover:text-indigo-700 focus:outline-none",
@@ -61,7 +61,7 @@ fn MobileNav(show: Signal<bool>) -> Element {
                         icons::icon_1 {}
                     }
                 }
-                ul { class: "flex ml-auto mr-10 items-center w-auto space-x-12", LinkList {} }
+                ul { class: "flex ml-auto items-center w-auto space-x-6 text-gray-700", LinkList {} }
             }
         }
     }

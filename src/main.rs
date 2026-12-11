@@ -55,9 +55,14 @@ enum Route {
 #[component]
 fn NavWrapper() -> Element {
     rsx! {
-        nav::Navigation {}
         link { rel: "stylesheet", href: asset!("/assets/tailwind.css") }
-        Outlet::<Route> {}
+        link { rel: "stylesheet", href: asset!("/assets/site.css") }
+        div { class: "zed-page",
+            div { class: "zed-shell",
+                nav::Navigation {}
+                Outlet::<Route> {}
+            }
+        }
     }
 }
 
